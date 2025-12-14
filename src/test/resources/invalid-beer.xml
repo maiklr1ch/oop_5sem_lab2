@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Beer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="beer.xsd">
+    <BeerItem id="bad1">
+        <Name>X</Name>
+        <Type>LIGHT</Type>
+        <Al>true</Al>
+        <Manufacturer>Ok</Manufacturer>
+        <Ingredients>
+            <Ingredient>WATER</Ingredient>
+            <Ingredient>MALT</Ingredient>
+        </Ingredients>
+        <Chars>
+            <AlcoholTurns>5.0</AlcoholTurns>
+            <Transparency>120</Transparency>
+            <Filtered>true</Filtered>
+            <NutritionKcal>40</NutritionKcal>
+            <Bottling>
+                <Volume>0.5</Volume>
+                <Material>GLASS</Material>
+            </Bottling>
+        </Chars>
+    </BeerItem>
+</Beer>

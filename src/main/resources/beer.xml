@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Beer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="beer.xsd">
+
+    <BeerItem id="b1">
+        <Name>Obolon Svetle</Name>
+        <Type>LIGHT</Type>
+        <Al>true</Al>
+        <Manufacturer>Obolon PJSC</Manufacturer>
+
+        <Ingredients>
+            <Ingredient>WATER</Ingredient>
+            <Ingredient>MALT</Ingredient>
+            <Ingredient>HOPS</Ingredient>
+            <Ingredient>YEAST</Ingredient>
+        </Ingredients>
+
+        <Chars>
+            <AlcoholTurns>4.5</AlcoholTurns>
+            <Transparency>85</Transparency>
+            <Filtered>true</Filtered>
+            <NutritionKcal>43</NutritionKcal>
+            <Bottling>
+                <Volume>0.5</Volume>
+                <Material>GLASS</Material>
+            </Bottling>
+        </Chars>
+    </BeerItem>
+
+    <BeerItem id="b2">
+        <Name>Chernigivske Bile</Name>
+        <Type>LIVE</Type>
+        <Al>true</Al>
+        <Manufacturer>AB InBev Efes</Manufacturer>
+        <Ingredients>
+            <Ingredient>WATER</Ingredient>
+            <Ingredient>MALT</Ingredient>
+            <Ingredient>HOPS</Ingredient>
+            <Ingredient>YEAST</Ingredient>
+            <Ingredient>SUGAR</Ingredient>
+        </Ingredients>
+        <Chars>
+            <AlcoholTurns>5.0</AlcoholTurns>
+            <Transparency>70</Transparency>
+            <Filtered>false</Filtered>
+            <NutritionKcal>46</NutritionKcal>
+            <Bottling>
+                <Volume>1.0</Volume>
+                <Material>PLASTIC</Material>
+            </Bottling>
+        </Chars>
+    </BeerItem>
+
+</Beer>

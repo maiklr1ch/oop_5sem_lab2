@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:simpleType name="BeerTypeEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DARK"/>
+            <xs:enumeration value="LIGHT"/>
+            <xs:enumeration value="LAGER"/>
+            <xs:enumeration value="LIVE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="IngredientEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="WATER"/>
+            <xs:enumeration value="MALT"/>
+            <xs:enumeration value="HOPS"/>
+            <xs:enumeration value="SUGAR"/>
+            <xs:enumeration value="YEAST"/>
+            <xs:enumeration value="CORN"/>
+            <xs:enumeration value="RICE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MaterialEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="GLASS"/>
+            <xs:enumeration value="CAN"/>
+            <xs:enumeration value="PLASTIC"/>
+            <xs:enumeration value="KEG"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ManufacturerType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9 .&amp;\-]{2,50}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NameType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="2"/>
+            <xs:maxLength value="40"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AlcoholTurnsType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0.0"/>
+            <xs:maxInclusive value="15.0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TransparencyType">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="100"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NutritionType">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="200"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="VolumeType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0.1"/>
+            <xs:maxInclusive value="5.0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="BottlingType">
+        <xs:sequence>
+            <xs:element name="Volume" type="VolumeType"/>
+            <xs:element name="Material" type="MaterialEnum"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CharsType">
+        <xs:sequence>
+            <xs:element name="AlcoholTurns" type="AlcoholTurnsType" minOccurs="0"/>
+            <xs:element name="Transparency" type="TransparencyType"/>
+            <xs:element name="Filtered" type="xs:boolean"/>
+            <xs:element name="NutritionKcal" type="NutritionType"/>
+            <xs:element name="Bottling" type="BottlingType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="IngredientsType">
+        <xs:sequence>
+            <xs:element name="Ingredient" type="IngredientEnum" minOccurs="2" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="BeerItemType">
+        <xs:sequence>
+            <xs:element name="Name" type="NameType"/>
+            <xs:element name="Type" type="BeerTypeEnum"/>
+            <xs:element name="Al" type="xs:boolean"/>
+            <xs:element name="Manufacturer" type="ManufacturerType"/>
+            <xs:element name="Ingredients" type="IngredientsType"/>
+            <xs:element name="Chars" type="CharsType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+
+    <xs:element name="Beer">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="BeerItem" type="BeerItemType" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
